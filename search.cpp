@@ -42,12 +42,9 @@ SearchResult Search::findShipwreck()
       keepSearching = true;
       mothership.switchToRobot(robot);
       const int position = mothership.getRobotPosition(robot);
-      int searchDistance = 2 * SIGNAL_RANGE;
-
-      if (seafloorSurvey.getSignalStrength({robot, position}) > 0)
-      {
-        searchDistance *= 2;
-      }
+      const int signal = seafloorSurvey.getSignalStrength({robot, position});
+      const int extraDistance = std::min(signal, 10) * SIGNAL_RANGE;
+      int searchDistance = 2 * SIGNAL_RANGE + extraDistance;
 
       lastSegment = std::min(lastSegment, position + searchDistance);
       
