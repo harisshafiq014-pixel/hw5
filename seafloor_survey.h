@@ -17,7 +17,7 @@ public:
   // bool hasDebris() const; // EXAMPLE
 
 private:
-  std::vector<Location> debrisLocations; // TOY APPROACH
-
+  std::vector<std::vector<int>> debrisLocations;
+  int countDebris(int robot, int firstSegment, int lastSegment) const;
   // int discoveriesRecorded = 0; // EXAMPLE
 };
