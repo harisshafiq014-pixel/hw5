@@ -13,7 +13,7 @@ class SeafloorSurvey
 public:
   void recordDebris(Location location);
   int getSignalStrength(Location location) const;
-
+  void reset(int robotCount);
   // bool hasDebris() const; // EXAMPLE
 
 private:
